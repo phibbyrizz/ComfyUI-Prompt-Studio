@@ -1,0 +1,19 @@
+[project]
+name = "prompt-studio-suite"
+version = "3.3.0"
+description = "Reference-image prompt engineering workflow for still images and MiniMax H3 video, with built-in aspect-ratio detection."
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent"
+]
+
+[project.urls]
+Repository = "https://github.com/phibbyrizz/ComfyUI-Prompt-Studio"
+Documentation = "https://github.com/phibbyrizz/ComfyUI-Prompt-Studio#readme"
+"Bug Tracker" = "https://github.com/phibbyrizz/ComfyUI-Prompt-Studio/issues"
+
+[tool.comfy]
+PublisherId = "phibbyrizz"
+DisplayName = "Prompt Studio Suite"
