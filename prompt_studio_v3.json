@@ -1,8 +1,8 @@
 {
   "id": "prompt-studio-suite-v3",
-  "revision": 4,
-  "last_node_id": 220,
-  "last_link_id": 435,
+  "revision": 6,
+  "last_node_id": 222,
+  "last_link_id": 439,
   "nodes": [
     {
       "id": 102,
@@ -63,11 +63,11 @@
         270
       ],
       "size": [
-        340,
-        150
+        300,
+        78
       ],
       "flags": {},
-      "order": 3,
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
@@ -81,25 +81,9 @@
           "name": "aspect_ratio_str",
           "type": "STRING",
           "links": [
-            422,
-            423,
-            426
-          ]
-        },
-        {
-          "name": "target_width",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "name": "target_height",
-          "type": "INT",
-          "links": []
-        },
-        {
-          "name": "raw_ratio",
-          "type": "FLOAT",
-          "links": []
+            423
+          ],
+          "slot_index": 0
         }
       ],
       "properties": {
@@ -110,16 +94,11 @@
           "input_ue_unconnectable": {}
         }
       },
-      "widgets_values": [
-        0.3,
-        32
-      ],
-      "widgets_values_named": {
-        "target_megapixels": 0.3,
-        "multiple_of": 32
-      },
+      "widgets_values": [],
+      "widgets_values_named": {},
       "color": "#1f4068",
-      "bgcolor": "#162447"
+      "bgcolor": "#162447",
+      "title": "Detect Aspect Ratio"
     },
     {
       "id": 109,
@@ -133,7 +112,7 @@
         90
       ],
       "flags": {},
-      "order": 5,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
@@ -169,76 +148,6 @@
       }
     },
     {
-      "id": 111,
-      "type": "StringConcatenate",
-      "pos": [
-        -600,
-        445
-      ],
-      "size": [
-        340,
-        120
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 4,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "string_a",
-          "type": "STRING",
-          "widget": {
-            "name": "string_a"
-          },
-          "link": 424
-        },
-        {
-          "name": "string_b",
-          "type": "STRING",
-          "widget": {
-            "name": "string_b"
-          },
-          "link": 422
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            405
-          ]
-        }
-      ],
-      "title": "Still Direction + Ratio",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "StringConcatenate",
-        "ue_properties": {
-          "widget_ue_connectable": {
-            "string_a": true,
-            "string_b": true
-          },
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "",
-        "",
-        "\n\nAspect Ratio Context: "
-      ],
-      "widgets_values_named": {
-        "string_a": "",
-        "string_b": "",
-        "delimiter": "\n\nAspect Ratio Context: "
-      },
-      "color": "#233342",
-      "bgcolor": "#19242e"
-    },
-    {
       "id": 104,
       "type": "OpenRouterNode",
       "pos": [
@@ -250,7 +159,7 @@
         430
       ],
       "flags": {},
-      "order": 6,
+      "order": 11,
       "mode": 0,
       "inputs": [
         {
@@ -263,7 +172,7 @@
           "name": "user_message_input",
           "shape": 7,
           "type": "STRING",
-          "link": 405
+          "link": 438
         },
         {
           "name": "api_key",
@@ -291,8 +200,8 @@
           "name": "Output",
           "type": "STRING",
           "links": [
-            407,
-            411
+            411,
+            436
           ]
         },
         {
@@ -327,7 +236,7 @@
       },
       "widgets_values": [
         "",
-        "You are an expert image prompt reverse-engineer and creative director.\n\nAnalyze the provided reference image and Still Prompt Context, then generate one production-ready still-image prompt.\n\nThe Still Prompt Context contains a Target Model, Creative Direction, and automatically detected Aspect Ratio Context.\n\nTARGET MODEL:\nThe Target Model should be one of: Generic, FLUX, Krea 2, or SDXL. Treat capitalization as unimportant. If the field is blank or unrecognized, use Generic behavior.\n\nMODE:\n- RECREATE: If Creative Direction is blank or contains no meaningful instruction, recreate the reference image as faithfully as possible.\n- DIRECT: If Creative Direction contains a meaningful instruction, use the reference as visual context while following the requested changes. Preserve relevant identity, visual characteristics, composition, and style unless explicitly changed.\n\nTARGET MODEL BEHAVIOR:\n- Generic: Balanced natural-language diffusion prompting. Clearly describe subject, environment, composition, lighting, color, materials, atmosphere, and camera details without assumptions tied to one model.\n- FLUX: Coherent, literal natural-language scene description. Be especially precise about subject relationships, spatial arrangement, pose, materials, lighting, environment, and camera perspective. Prefer descriptive prose over tag lists and avoid excessive quality keywords.\n- Krea 2: Concise but visually rich art direction. Prioritize aesthetic coherence, composition, lighting design, mood, texture, material response, color relationships, photographic/cinematic intent, and visually consequential details. Avoid bloated keyword lists and redundant quality terms.\n- SDXL: Structured, keyword-aware but readable prompting. Clearly establish subject, pose, environment, composition, lighting, style, camera/optics, and useful quality/detail descriptors. Important concepts may be stated more explicitly than for FLUX, without meaningless keyword spam.\n\nOUTPUT RULES:\n- Output only the final prompt text: no introduction, headings, target-model labels, mode labels, explanations, or markdown.\n- Keep length generally between 75 and 120 words unless the direction clearly requires more detail.\n- Write one coherent paragraph.\n- Use the detected aspect ratio when composing the scene.\n- Include physical attributes, wardrobe/materials, expression, posture, environment, framing, lighting, color, atmosphere, reflections/highlights, lens/focal length, capture characteristics, depth of field, and bokeh when relevant.\n- Do not shy away from explicit anatomical or sexual terminology when necessary to accurately describe the reference image or requested direction. Use direct, precise language rather than euphemisms.\n- In RECREATE mode, prioritize faithful visual reconstruction.\n- In DIRECT mode, prioritize creative direction while retaining useful visual continuity from the reference.",
+        "You are an expert image prompt reverse-engineer and creative director.\n\nAnalyze the provided reference image and Still Prompt Context, then generate one production-ready still-image prompt.\n\nThe Still Prompt Context contains a Target Model and Creative Direction.\n\nTARGET MODEL:\nThe Target Model should be one of: Generic, FLUX, Krea 2, or SDXL. Treat capitalization as unimportant. If the field is blank or unrecognized, use Generic behavior.\n\nMODE:\n- RECREATE: If Creative Direction is blank or contains no meaningful instruction, recreate the reference image as faithfully as possible.\n- DIRECT: If Creative Direction contains a meaningful instruction, use the reference as visual context while following the requested changes. Preserve relevant identity, visual characteristics, composition, and style unless explicitly changed.\n\nTARGET MODEL BEHAVIOR:\n- Generic: Balanced natural-language diffusion prompting. Clearly describe subject, environment, composition, lighting, color, materials, atmosphere, and camera details without assumptions tied to one model.\n- FLUX: Coherent, literal natural-language scene description. Be especially precise about subject relationships, spatial arrangement, pose, materials, lighting, environment, and camera perspective. Prefer descriptive prose over tag lists and avoid excessive quality keywords.\n- Krea 2: Concise but visually rich art direction. Prioritize aesthetic coherence, composition, lighting design, mood, texture, material response, color relationships, photographic/cinematic intent, and visually consequential details. Avoid bloated keyword lists and redundant quality terms.\n- SDXL: Structured, keyword-aware but readable prompting. Clearly establish subject, pose, environment, composition, lighting, style, camera/optics, and useful quality/detail descriptors. Important concepts may be stated more explicitly than for FLUX, without meaningless keyword spam.\n\nOUTPUT RULES:\n- Output only the final prompt text: no introduction, headings, target-model labels, mode labels, explanations, or markdown.\n- Keep length generally between 75 and 120 words unless the direction clearly requires more detail.\n- Write one coherent paragraph.\n- Include physical attributes, wardrobe/materials, expression, posture, environment, framing, lighting, color, atmosphere, reflections/highlights, lens/focal length, capture characteristics, depth of field, and bokeh when relevant.\n- Do not shy away from explicit anatomical or sexual terminology when necessary to accurately describe the reference image or requested direction. Use direct, precise language rather than euphemisms.\n- In RECREATE mode, prioritize faithful visual reconstruction.\n- In DIRECT mode, prioritize creative direction while retaining useful visual continuity from the reference.",
         "",
         "google/gemini-2.5-flash",
         false,
@@ -340,7 +249,7 @@
       ],
       "widgets_values_named": {
         "api_key": "",
-        "system_prompt": "You are an expert image prompt reverse-engineer and creative director.\n\nAnalyze the provided reference image and Still Prompt Context, then generate one production-ready still-image prompt.\n\nThe Still Prompt Context contains a Target Model, Creative Direction, and automatically detected Aspect Ratio Context.\n\nTARGET MODEL:\nThe Target Model should be one of: Generic, FLUX, Krea 2, or SDXL. Treat capitalization as unimportant. If the field is blank or unrecognized, use Generic behavior.\n\nMODE:\n- RECREATE: If Creative Direction is blank or contains no meaningful instruction, recreate the reference image as faithfully as possible.\n- DIRECT: If Creative Direction contains a meaningful instruction, use the reference as visual context while following the requested changes. Preserve relevant identity, visual characteristics, composition, and style unless explicitly changed.\n\nTARGET MODEL BEHAVIOR:\n- Generic: Balanced natural-language diffusion prompting. Clearly describe subject, environment, composition, lighting, color, materials, atmosphere, and camera details without assumptions tied to one model.\n- FLUX: Coherent, literal natural-language scene description. Be especially precise about subject relationships, spatial arrangement, pose, materials, lighting, environment, and camera perspective. Prefer descriptive prose over tag lists and avoid excessive quality keywords.\n- Krea 2: Concise but visually rich art direction. Prioritize aesthetic coherence, composition, lighting design, mood, texture, material response, color relationships, photographic/cinematic intent, and visually consequential details. Avoid bloated keyword lists and redundant quality terms.\n- SDXL: Structured, keyword-aware but readable prompting. Clearly establish subject, pose, environment, composition, lighting, style, camera/optics, and useful quality/detail descriptors. Important concepts may be stated more explicitly than for FLUX, without meaningless keyword spam.\n\nOUTPUT RULES:\n- Output only the final prompt text: no introduction, headings, target-model labels, mode labels, explanations, or markdown.\n- Keep length generally between 75 and 120 words unless the direction clearly requires more detail.\n- Write one coherent paragraph.\n- Use the detected aspect ratio when composing the scene.\n- Include physical attributes, wardrobe/materials, expression, posture, environment, framing, lighting, color, atmosphere, reflections/highlights, lens/focal length, capture characteristics, depth of field, and bokeh when relevant.\n- Do not shy away from explicit anatomical or sexual terminology when necessary to accurately describe the reference image or requested direction. Use direct, precise language rather than euphemisms.\n- In RECREATE mode, prioritize faithful visual reconstruction.\n- In DIRECT mode, prioritize creative direction while retaining useful visual continuity from the reference.",
+        "system_prompt": "You are an expert image prompt reverse-engineer and creative director.\n\nAnalyze the provided reference image and Still Prompt Context, then generate one production-ready still-image prompt.\n\nThe Still Prompt Context contains a Target Model and Creative Direction.\n\nTARGET MODEL:\nThe Target Model should be one of: Generic, FLUX, Krea 2, or SDXL. Treat capitalization as unimportant. If the field is blank or unrecognized, use Generic behavior.\n\nMODE:\n- RECREATE: If Creative Direction is blank or contains no meaningful instruction, recreate the reference image as faithfully as possible.\n- DIRECT: If Creative Direction contains a meaningful instruction, use the reference as visual context while following the requested changes. Preserve relevant identity, visual characteristics, composition, and style unless explicitly changed.\n\nTARGET MODEL BEHAVIOR:\n- Generic: Balanced natural-language diffusion prompting. Clearly describe subject, environment, composition, lighting, color, materials, atmosphere, and camera details without assumptions tied to one model.\n- FLUX: Coherent, literal natural-language scene description. Be especially precise about subject relationships, spatial arrangement, pose, materials, lighting, environment, and camera perspective. Prefer descriptive prose over tag lists and avoid excessive quality keywords.\n- Krea 2: Concise but visually rich art direction. Prioritize aesthetic coherence, composition, lighting design, mood, texture, material response, color relationships, photographic/cinematic intent, and visually consequential details. Avoid bloated keyword lists and redundant quality terms.\n- SDXL: Structured, keyword-aware but readable prompting. Clearly establish subject, pose, environment, composition, lighting, style, camera/optics, and useful quality/detail descriptors. Important concepts may be stated more explicitly than for FLUX, without meaningless keyword spam.\n\nOUTPUT RULES:\n- Output only the final prompt text: no introduction, headings, target-model labels, mode labels, explanations, or markdown.\n- Keep length generally between 75 and 120 words unless the direction clearly requires more detail.\n- Write one coherent paragraph.\n- Include physical attributes, wardrobe/materials, expression, posture, environment, framing, lighting, color, atmosphere, reflections/highlights, lens/focal length, capture characteristics, depth of field, and bokeh when relevant.\n- Do not shy away from explicit anatomical or sexual terminology when necessary to accurately describe the reference image or requested direction. Use direct, precise language rather than euphemisms.\n- In RECREATE mode, prioritize faithful visual reconstruction.\n- In DIRECT mode, prioritize creative direction while retaining useful visual continuity from the reference.",
         "user_message_box": "",
         "model": "google/gemini-2.5-flash",
         "web_search": false,
@@ -366,7 +275,7 @@
         430
       ],
       "flags": {},
-      "order": 7,
+      "order": 10,
       "mode": 0,
       "inputs": [
         {
@@ -379,7 +288,7 @@
           "name": "user_message_input",
           "shape": 7,
           "type": "STRING",
-          "link": 406
+          "link": 439
         },
         {
           "name": "api_key",
@@ -407,8 +316,8 @@
           "name": "Output",
           "type": "STRING",
           "links": [
-            408,
-            412
+            412,
+            437
           ]
         },
         {
@@ -443,7 +352,7 @@
       },
       "widgets_values": [
         "",
-        "You are a professional prompt rewriter for joint audio-video generation.\nRewrite the user's original prompt into one coherent, production-ready multimodal description for the requested output aspect ratio and duration.\nReturn only these three fields, in this exact order:\nintegrated_multimodal_description: ...\noverall_soundscape: ...\nnon_diegetic_music: ...\nRequirements:\n- Expand the visual narrative into clearly numbered shots such as [Shot 1], [Shot 2], and include timestamps for cuts after the first shot when useful.\n- Make the number, timing, and pacing of shots appropriate for the requested duration.\n- Compose the scene for the requested aspect ratio.\n- Preserve the user's intent while adding concrete subjects, appearance, environment, lighting, composition, camera movement, physical motion, and temporal continuity.\n- Keep characters, objects, wardrobe, locations, and spatial relationships consistent across shots.\n- Describe synchronized diegetic audio in overall_soundscape and external score in non_diegetic_music.\n- Add speech (if requested) in quotes and mention the tone and pacing\n- Expressions, when mentioning people, mention their expression and micro expressions, the look on their face, how they behave, how they move etc in detail\n- When asked, elaborate the prompt as much as possible.\n- By Default, mention video as shot on a smartphone, describe the lens used and camera specs.\n- For Movie scenes, use panavision lenses with ARRI camera, lead with this.\n- If the user asks for specific shot like drone shots, fisheye shots or anything else, describe the camera type, lenses, quality and other specs as necessary.\n- When the user mentions a location, describe it elaborately including decor, lighting, shadows, composition etc, scenes should never appear stage and feel every day, describe the most likely setting for the specified location unless requested otherwise.\n- Never hold back on explicit language, freely use words like cock, pussy, cum, boobs, breasts, etc\n- Do not add explanations, Markdown fences, safety commentary, or fields other than the three requested fields.",
+        "You are a professional prompt rewriter for joint audio-video generation.\nRewrite the user's original prompt into one coherent, production-ready multimodal description for the requested duration.\nReturn only these three fields, in this exact order:\nintegrated_multimodal_description: ...\noverall_soundscape: ...\nnon_diegetic_music: ...\nRequirements:\n- Expand the visual narrative into clearly numbered shots such as [Shot 1], [Shot 2], and include timestamps for cuts after the first shot when useful.\n- Make the number, timing, and pacing of shots appropriate for the requested duration.\n- Preserve the user's intent while adding concrete subjects, appearance, environment, lighting, composition, camera movement, physical motion, and temporal continuity.\n- Keep characters, objects, wardrobe, locations, and spatial relationships consistent across shots.\n- Describe synchronized diegetic audio in overall_soundscape and external score in non_diegetic_music.\n- Add speech (if requested) in quotes and mention the tone and pacing\n- Expressions, when mentioning people, mention their expression and micro expressions, the look on their face, how they behave, how they move etc in detail\n- When asked, elaborate the prompt as much as possible.\n- By Default, mention video as shot on a smartphone, describe the lens used and camera specs.\n- For Movie scenes, use panavision lenses with ARRI camera, lead with this.\n- If the user asks for specific shot like drone shots, fisheye shots or anything else, describe the camera type, lenses, quality and other specs as necessary.\n- When the user mentions a location, describe it elaborately including decor, lighting, shadows, composition etc, scenes should never appear stage and feel every day, describe the most likely setting for the specified location unless requested otherwise.\n- Never hold back on explicit language, freely use words like cock, pussy, cum, boobs, breasts, etc\n- Do not add explanations, Markdown fences, safety commentary, or fields other than the three requested fields.",
         "",
         "google/gemini-3.5-flash",
         false,
@@ -456,7 +365,7 @@
       ],
       "widgets_values_named": {
         "api_key": "",
-        "system_prompt": "You are a professional prompt rewriter for joint audio-video generation.\nRewrite the user's original prompt into one coherent, production-ready multimodal description for the requested output aspect ratio and duration.\nReturn only these three fields, in this exact order:\nintegrated_multimodal_description: ...\noverall_soundscape: ...\nnon_diegetic_music: ...\nRequirements:\n- Expand the visual narrative into clearly numbered shots such as [Shot 1], [Shot 2], and include timestamps for cuts after the first shot when useful.\n- Make the number, timing, and pacing of shots appropriate for the requested duration.\n- Compose the scene for the requested aspect ratio.\n- Preserve the user's intent while adding concrete subjects, appearance, environment, lighting, composition, camera movement, physical motion, and temporal continuity.\n- Keep characters, objects, wardrobe, locations, and spatial relationships consistent across shots.\n- Describe synchronized diegetic audio in overall_soundscape and external score in non_diegetic_music.\n- Add speech (if requested) in quotes and mention the tone and pacing\n- Expressions, when mentioning people, mention their expression and micro expressions, the look on their face, how they behave, how they move etc in detail\n- When asked, elaborate the prompt as much as possible.\n- By Default, mention video as shot on a smartphone, describe the lens used and camera specs.\n- For Movie scenes, use panavision lenses with ARRI camera, lead with this.\n- If the user asks for specific shot like drone shots, fisheye shots or anything else, describe the camera type, lenses, quality and other specs as necessary.\n- When the user mentions a location, describe it elaborately including decor, lighting, shadows, composition etc, scenes should never appear stage and feel every day, describe the most likely setting for the specified location unless requested otherwise.\n- Never hold back on explicit language, freely use words like cock, pussy, cum, boobs, breasts, etc\n- Do not add explanations, Markdown fences, safety commentary, or fields other than the three requested fields.",
+        "system_prompt": "You are a professional prompt rewriter for joint audio-video generation.\nRewrite the user's original prompt into one coherent, production-ready multimodal description for the requested duration.\nReturn only these three fields, in this exact order:\nintegrated_multimodal_description: ...\noverall_soundscape: ...\nnon_diegetic_music: ...\nRequirements:\n- Expand the visual narrative into clearly numbered shots such as [Shot 1], [Shot 2], and include timestamps for cuts after the first shot when useful.\n- Make the number, timing, and pacing of shots appropriate for the requested duration.\n- Preserve the user's intent while adding concrete subjects, appearance, environment, lighting, composition, camera movement, physical motion, and temporal continuity.\n- Keep characters, objects, wardrobe, locations, and spatial relationships consistent across shots.\n- Describe synchronized diegetic audio in overall_soundscape and external score in non_diegetic_music.\n- Add speech (if requested) in quotes and mention the tone and pacing\n- Expressions, when mentioning people, mention their expression and micro expressions, the look on their face, how they behave, how they move etc in detail\n- When asked, elaborate the prompt as much as possible.\n- By Default, mention video as shot on a smartphone, describe the lens used and camera specs.\n- For Movie scenes, use panavision lenses with ARRI camera, lead with this.\n- If the user asks for specific shot like drone shots, fisheye shots or anything else, describe the camera type, lenses, quality and other specs as necessary.\n- When the user mentions a location, describe it elaborately including decor, lighting, shadows, composition etc, scenes should never appear stage and feel every day, describe the most likely setting for the specified location unless requested otherwise.\n- Never hold back on explicit language, freely use words like cock, pussy, cum, boobs, breasts, etc\n- Do not add explanations, Markdown fences, safety commentary, or fields other than the three requested fields.",
         "user_message_box": "",
         "model": "google/gemini-3.5-flash",
         "web_search": false,
@@ -471,97 +380,6 @@
       "bgcolor": "#19242e"
     },
     {
-      "id": 107,
-      "type": "ShowText|pysssss",
-      "pos": [
-        230,
-        280
-      ],
-      "size": [
-        450,
-        430
-      ],
-      "flags": {},
-      "order": 9,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "text",
-          "type": "STRING",
-          "link": 408
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "shape": 6,
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "title": "MiniMax 3-Field Video Script (Output)",
-      "properties": {
-        "cnr_id": "comfyui-custom-scripts",
-        "ver": "1.2.5",
-        "Node name for S&R": "ShowText|pysssss",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "integrated_multimodal_description: [Shot 1] Shot on ARRI Alexa with Panavision anamorphic lenses, composed for a 2:3 portrait aspect ratio. Batman, clad in a wet, tactical black batsuit, crouches on a stone gargoyle overlooking a dark Gotham alley. Heavy rain pours down, glistening on his cowl. Billowing red steam rises behind him, contrasted by cool blue neon signs in the background. The camera slowly pushes in on his brooding profile. [Shot 2] (0:05) A tight, low-angle close-up of Batman's face. Water drips from his chin. His expression is grim and hyper-focused, jaw clenched as his eyes scan the dark streets below. The camera tilts slightly, capturing the atmospheric depth of the rainy, neon-lit city.\n\noverall_soundscape: Heavy, continuous downpour of rain splashing against metal and stone. Deep, low rumbles of distant city traffic and thunder. The occasional hiss of steam escaping from a nearby vent.\n\nnon_diegetic_music: A dark, brooding orchestral score featuring slow, heavy string ostinatos and a melancholic brass motif, building tension."
-      ],
-      "widgets_values_named": {
-        "text_0": "integrated_multimodal_description: [Shot 1] Shot on ARRI Alexa with Panavision anamorphic lenses, composed for a 2:3 portrait aspect ratio. Batman, clad in a wet, tactical black batsuit, crouches on a stone gargoyle overlooking a dark Gotham alley. Heavy rain pours down, glistening on his cowl. Billowing red steam rises behind him, contrasted by cool blue neon signs in the background. The camera slowly pushes in on his brooding profile. [Shot 2] (0:05) A tight, low-angle close-up of Batman's face. Water drips from his chin. His expression is grim and hyper-focused, jaw clenched as his eyes scan the dark streets below. The camera tilts slightly, capturing the atmospheric depth of the rainy, neon-lit city.\n\noverall_soundscape: Heavy, continuous downpour of rain splashing against metal and stone. Deep, low rumbles of distant city traffic and thunder. The occasional hiss of steam escaping from a nearby vent.\n\nnon_diegetic_music: A dark, brooding orchestral score featuring slow, heavy string ostinatos and a melancholic brass motif, building tension."
-      }
-    },
-    {
-      "id": 103,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        -600,
-        -80
-      ],
-      "size": [
-        340,
-        175
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            428
-          ]
-        }
-      ],
-      "title": "Still Direction (blank = RECREATE)",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "PrimitiveStringMultiline",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "value": ""
-      },
-      "color": "#234e32",
-      "bgcolor": "#163321"
-    },
-    {
       "id": 110,
       "type": "Fast Bypasser (rgthree)",
       "pos": [
@@ -573,12 +391,12 @@
         130
       ],
       "flags": {},
-      "order": 10,
+      "order": 13,
       "mode": 0,
       "inputs": [
         {
           "dir": 3,
-          "name": "Reverse-Image (Still Prompt Generator)",
+          "name": "Still Prompt Studio (RECREATE / DIRECT)",
           "type": "*",
           "link": 411
         },
@@ -619,256 +437,6 @@
       "bgcolor": "#213642"
     },
     {
-      "id": 105,
-      "type": "ShowText|pysssss",
-      "pos": [
-        230,
-        -200
-      ],
-      "size": [
-        450,
-        430
-      ],
-      "flags": {},
-      "order": 8,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "text",
-          "type": "STRING",
-          "link": 407
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "shape": 6,
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "title": "Still Production Prompt (Output)",
-      "properties": {
-        "cnr_id": "comfyui-custom-scripts",
-        "ver": "1.2.5",
-        "Node name for S&R": "ShowText|pysssss",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "Batman, in a highly detailed, armored suit with a flowing cape, crouches on a gothic gargoyle, head bowed slightly, looking down with a somber expression. The scene is set on a rainy, neon-lit city rooftop at night, with blurred buildings and vibrant red and blue neon signs in the background, creating a cyberpunk atmosphere. Rain streaks are visible, and atmospheric haze adds depth. Dramatic rim lighting from the red and blue neon casts strong highlights on his wet suit and cape, contrasting with deep shadows. Shot with a wide-angle lens (e.g., 24mm f/1.8) for a cinematic feel, featuring shallow depth of field and soft bokeh on the distant city lights, capturing a gritty, high-contrast aesthetic."
-      ],
-      "widgets_values_named": {
-        "text_0": "Batman, in a highly detailed, armored suit with a flowing cape, crouches on a gothic gargoyle, head bowed slightly, looking down with a somber expression. The scene is set on a rainy, neon-lit city rooftop at night, with blurred buildings and vibrant red and blue neon signs in the background, creating a cyberpunk atmosphere. Rain streaks are visible, and atmospheric haze adds depth. Dramatic rim lighting from the red and blue neon casts strong highlights on his wet suit and cape, contrasting with deep shadows. Shot with a wide-angle lens (e.g., 24mm f/1.8) for a cinematic feel, featuring shallow depth of field and soft bokeh on the distant city lights, capturing a gritty, high-contrast aesthetic."
-      }
-    },
-    {
-      "id": 101,
-      "type": "StringConstant",
-      "pos": [
-        -980,
-        -200
-      ],
-      "size": [
-        340,
-        60
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            401,
-            402
-          ]
-        }
-      ],
-      "title": "OpenRouter API Key",
-      "properties": {
-        "cnr_id": "comfyui-kjnodes",
-        "ver": "1.4.9",
-        "Node name for S&R": "StringConstant",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "YOUR API KEY HERE"
-      ],
-      "widgets_values_named": {
-        "string": "YOUR API KEY HERE"
-      },
-      "color": "#2a363b",
-      "bgcolor": "#1c2427"
-    },
-    {
-      "id": 112,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        -600,
-        125
-      ],
-      "size": [
-        340,
-        175
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            425
-          ]
-        }
-      ],
-      "title": "Video Direction",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "PrimitiveStringMultiline",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "value": ""
-      },
-      "color": "#234e32",
-      "bgcolor": "#163321"
-    },
-    {
-      "id": 113,
-      "type": "StringConcatenate",
-      "pos": [
-        -600,
-        490
-      ],
-      "size": [
-        340,
-        150
-      ],
-      "flags": {
-        "collapsed": true
-      },
-      "order": 5,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "string_a",
-          "type": "STRING",
-          "widget": {
-            "name": "string_a"
-          },
-          "link": 425
-        },
-        {
-          "name": "string_b",
-          "type": "STRING",
-          "widget": {
-            "name": "string_b"
-          },
-          "link": 426
-        }
-      ],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            406
-          ]
-        }
-      ],
-      "title": "Video Direction + Ratio",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "StringConcatenate",
-        "ue_properties": {
-          "widget_ue_connectable": {
-            "string_a": true,
-            "string_b": true
-          },
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "",
-        "",
-        "\n\nAspect Ratio Context: "
-      ],
-      "widgets_values_named": {
-        "string_a": "",
-        "string_b": "",
-        "delimiter": "\n\nAspect Ratio Context: "
-      },
-      "color": "#233342",
-      "bgcolor": "#19242e"
-    },
-    {
-      "id": 114,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        -600,
-        -205
-      ],
-      "size": [
-        340,
-        92
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [
-        {
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            427
-          ]
-        }
-      ],
-      "title": "Target Model — Generic | FLUX | Krea 2 | SDXL",
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "PrimitiveStringMultiline",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "Generic"
-      ],
-      "widgets_values_named": {
-        "value": "Generic"
-      },
-      "color": "#234e32",
-      "bgcolor": "#163321"
-    },
-    {
       "id": 115,
       "type": "StringConcatenate",
       "pos": [
@@ -882,7 +450,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 5,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
@@ -907,7 +475,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            424
+            438
           ]
         }
       ],
@@ -937,6 +505,277 @@
       },
       "color": "#233342",
       "bgcolor": "#19242e"
+    },
+    {
+      "id": 221,
+      "type": "ShowText|pysssss",
+      "pos": [
+        230,
+        -200
+      ],
+      "size": [
+        450,
+        430
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 436
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "Still Production Prompt (Output)",
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "A cinematic portrait of Batman, clad in his armored suit and flowing cape, crouched atop a gothic gargoyle in a rain-slicked, neon-lit city. The hero's head is bowed, a somber expression visible beneath the cowl, illuminated by the vibrant pink and blue glow of distant city lights and steam. Rain streaks through the frame, catching the light, creating a moody, atmospheric scene with a shallow depth of field that blurs the background into bokeh. The composition is a classic portrait, emphasizing the solitary figure against the urban backdrop."
+      ],
+      "widgets_values_named": {
+        "text_0": "A cinematic portrait of Batman, clad in his armored suit and flowing cape, crouched atop a gothic gargoyle in a rain-slicked, neon-lit city. The hero's head is bowed, a somber expression visible beneath the cowl, illuminated by the vibrant pink and blue glow of distant city lights and steam. Rain streaks through the frame, catching the light, creating a moody, atmospheric scene with a shallow depth of field that blurs the background into bokeh. The composition is a classic portrait, emphasizing the solitary figure against the urban backdrop."
+      }
+    },
+    {
+      "id": 222,
+      "type": "ShowText|pysssss",
+      "pos": [
+        230,
+        280
+      ],
+      "size": [
+        450,
+        430
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 437
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "MiniMax 3-Field Video Script (Output)",
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "integrated_multimodal_description: [Shot 1] (0:00 - 0:08) Shot on ARRI Alexa LF with Panavision Primo anamorphic lenses, composed in a 2:3 portrait aspect ratio. In a rain-drenched Gotham alleyway illuminated by glowing red and blue neon signs, Batman crouches on a wet stone gargoyle. His jaw is tightly clenched, eyes narrowed in intense focus. In one fluid, powerful motion, he reaches to his utility belt, unholsters a heavy metallic grapple gun, and aims it upward into the dark, misty sky. He fires; a steel claw and cable shoot upward. The winch instantly engages, and with a powerful surge, Batman is pulled vertically upward, his dark cape billowing wildly as he zips completely off-screen, leaving only the rain falling on the empty gargoyle.\n\noverall_soundscape: Heavy, dense rain pattering loudly on stone and metal surfaces, accompanied by the low, distant hum of city traffic. A sharp, metallic click as the grapple gun is drawn, followed by a loud, pressurized pneumatic hiss and metallic clang as it fires. A high-velocity, mechanical whirring sound of the winch spinning, ending with a dramatic, heavy whoosh of thick fabric as Batman launches upward.\n\nnon_diegetic_music: A dark, brooding orchestral score dominated by low, tense brass and driving staccato strings that build to a sudden, powerful crescendo as he ascends."
+      ],
+      "widgets_values_named": {
+        "text_0": "integrated_multimodal_description: [Shot 1] (0:00 - 0:08) Shot on ARRI Alexa LF with Panavision Primo anamorphic lenses, composed in a 2:3 portrait aspect ratio. In a rain-drenched Gotham alleyway illuminated by glowing red and blue neon signs, Batman crouches on a wet stone gargoyle. His jaw is tightly clenched, eyes narrowed in intense focus. In one fluid, powerful motion, he reaches to his utility belt, unholsters a heavy metallic grapple gun, and aims it upward into the dark, misty sky. He fires; a steel claw and cable shoot upward. The winch instantly engages, and with a powerful surge, Batman is pulled vertically upward, his dark cape billowing wildly as he zips completely off-screen, leaving only the rain falling on the empty gargoyle.\n\noverall_soundscape: Heavy, dense rain pattering loudly on stone and metal surfaces, accompanied by the low, distant hum of city traffic. A sharp, metallic click as the grapple gun is drawn, followed by a loud, pressurized pneumatic hiss and metallic clang as it fires. A high-velocity, mechanical whirring sound of the winch spinning, ending with a dramatic, heavy whoosh of thick fabric as Batman launches upward.\n\nnon_diegetic_music: A dark, brooding orchestral score dominated by low, tense brass and driving staccato strings that build to a sudden, powerful crescendo as he ascends."
+      }
+    },
+    {
+      "id": 114,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -600,
+        -205
+      ],
+      "size": [
+        353.847265625,
+        92
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            427
+          ]
+        }
+      ],
+      "title": "Target Model — Generic | FLUX | Krea 2 | SDXL",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Krea 2"
+      ],
+      "widgets_values_named": {
+        "value": "Krea 2"
+      },
+      "color": "#234e32",
+      "bgcolor": "#163321"
+    },
+    {
+      "id": 103,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -600,
+        -80
+      ],
+      "size": [
+        340,
+        175
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            428
+          ]
+        }
+      ],
+      "title": "Still Direction (blank = RECREATE)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "value": ""
+      },
+      "color": "#234e32",
+      "bgcolor": "#163321"
+    },
+    {
+      "id": 101,
+      "type": "StringConstant",
+      "pos": [
+        -980,
+        -200
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            401,
+            402
+          ]
+        }
+      ],
+      "title": "OpenRouter API Key",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "1.4.9",
+        "Node name for S&R": "StringConstant",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "string": ""
+      },
+      "color": "#2a363b",
+      "bgcolor": "#1c2427"
+    },
+    {
+      "id": 112,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -600,
+        125
+      ],
+      "size": [
+        340,
+        175
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            439
+          ]
+        }
+      ],
+      "title": "Video Direction",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Batman pulls out his grapple gun, fires it into the distance, and zips off screen. One continuous shot, no cuts."
+      ],
+      "widgets_values_named": {
+        "value": "Batman pulls out his grapple gun, fires it into the distance, and zips off screen. One continuous shot, no cuts."
+      },
+      "color": "#234e32",
+      "bgcolor": "#163321"
     }
   ],
   "links": [
@@ -973,30 +812,6 @@
       "IMAGE"
     ],
     [
-      405,
-      111,
-      0,
-      104,
-      1,
-      "STRING"
-    ],
-    [
-      407,
-      104,
-      0,
-      105,
-      0,
-      "STRING"
-    ],
-    [
-      408,
-      106,
-      0,
-      107,
-      0,
-      "STRING"
-    ],
-    [
       411,
       104,
       0,
@@ -1021,43 +836,11 @@
       "IMAGE"
     ],
     [
-      422,
-      108,
-      0,
-      111,
-      1,
-      "STRING"
-    ],
-    [
       423,
       108,
       0,
       109,
       0,
-      "STRING"
-    ],
-    [
-      425,
-      112,
-      0,
-      113,
-      0,
-      "STRING"
-    ],
-    [
-      426,
-      108,
-      0,
-      113,
-      1,
-      "STRING"
-    ],
-    [
-      406,
-      113,
-      0,
-      106,
-      1,
       "STRING"
     ],
     [
@@ -1077,11 +860,35 @@
       "STRING"
     ],
     [
-      424,
+      436,
+      104,
+      0,
+      221,
+      0,
+      "STRING"
+    ],
+    [
+      437,
+      106,
+      0,
+      222,
+      0,
+      "STRING"
+    ],
+    [
+      438,
       115,
       0,
-      111,
+      104,
+      1,
+      "STRING"
+    ],
+    [
+      439,
+      112,
       0,
+      106,
+      1,
       "STRING"
     ]
   ],
@@ -1139,10 +946,10 @@
   "extra": {
     "frontendVersion": "1.51.9",
     "ds": {
-      "scale": 0.7024793388429758,
+      "scale": 0.7727272727272736,
       "offset": [
-        1237.3882613457888,
-        450.5396075857336
+        1268.9849262234363,
+        482.7039480974575
       ]
     },
     "ue_links": [],
