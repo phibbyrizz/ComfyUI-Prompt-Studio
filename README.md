@@ -2,13 +2,13 @@
   <img src="assets/prompt-studio-hero.png" alt="Prompt Studio for ComfyUI" width="100%">
 </p>
 
-# ComfyUI Prompt Studio Suite v3.1
+# ComfyUI Prompt Studio Suite v3.3
 
 **Turn a reference image and a simple idea into a production-ready image prompt or MiniMax H3 video script — directly inside ComfyUI.**
 
 Prompt Studio sends the reference image to multimodal models through OpenRouter and combines that visual context with your creative direction. A small built-in helper node also reports the reference image's closest standard aspect ratio so you can match that ratio in the image or video generator you use afterward.
 
-## What's new in v3.1
+## What's new in v3.3
 
 - `AspectRatioDetector` is now included directly with Prompt Studio.
 - No separate mystery aspect-ratio node pack is required.
